@@ -1,0 +1,9 @@
+.terraform/
+.terraform.lock.hcl
+
+*.tfstate
+*.tfstate.*
+
+.vscode/
+.idea/
+.DS_Store
