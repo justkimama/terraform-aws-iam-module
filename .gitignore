@@ -1,9 +1,24 @@
-.terraform/
+# Terraform local files, credentials and plans must never enter the portfolio.
+**/.terraform/*
 .terraform.lock.hcl
-
+!labs/lambda-s3-reader/.terraform.lock.hcl
 *.tfstate
 *.tfstate.*
-
+*.tfplan
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.env
+.env.*
+!.env.example
+*.pem
+*.key
 .vscode/
 .idea/
 .DS_Store
