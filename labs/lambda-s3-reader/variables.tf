@@ -8,7 +8,7 @@ variable "create_resources" {
 variable "name_prefix" {
   description = "Lab resource prefix: 3-40 lowercase letters, digits, and hyphens."
   type        = string
-  default     = "portfolio-lab"
+  default     = "iam-study"
   nullable    = false
 
   validation {
@@ -20,7 +20,7 @@ variable "name_prefix" {
 variable "bucket_name" {
   description = "Hypothetical existing standard S3 bucket; this lab never creates a bucket."
   type        = string
-  default     = "portfolio-lab-example"
+  default     = "iam-study-example"
   nullable    = false
 
   validation {

@@ -33,7 +33,7 @@ run "enabled_role_is_lambda_only_and_policy_is_prefix_scoped" {
       length(aws_iam_role_policy.reader) == 1 &&
       length(aws_cloudwatch_log_group.reader) == 1 &&
       aws_iam_role_policy.reader[0].role == aws_iam_role.reader[0].name &&
-      aws_iam_role.reader[0].name == "portfolio-lab-reader" &&
+      aws_iam_role.reader[0].name == "iam-study-reader" &&
       aws_iam_role.reader[0].max_session_duration == 3600
     )
     error_message = "Enabling the mock must create exactly one role, its attached inline policy, and one log group."
@@ -60,7 +60,7 @@ run "enabled_role_is_lambda_only_and_policy_is_prefix_scoped" {
           Sid      = "ListSelectedPrefix"
           Effect   = "Allow"
           Action   = ["s3:ListBucket"]
-          Resource = ["arn:aws:s3:::portfolio-lab-example"]
+          Resource = ["arn:aws:s3:::iam-study-example"]
           Condition = {
             StringLike = { "s3:prefix" = ["reports/*"] }
           }
@@ -69,13 +69,13 @@ run "enabled_role_is_lambda_only_and_policy_is_prefix_scoped" {
           Sid      = "ReadSelectedObjects"
           Effect   = "Allow"
           Action   = ["s3:GetObject"]
-          Resource = ["arn:aws:s3:::portfolio-lab-example/reports/*"]
+          Resource = ["arn:aws:s3:::iam-study-example/reports/*"]
         },
         {
           Sid      = "WriteExistingLogGroupStreams"
           Effect   = "Allow"
           Action   = ["logs:CreateLogStream", "logs:PutLogEvents"]
-          Resource = ["arn:aws:logs:ap-northeast-2:123456789012:log-group:/aws/lambda/portfolio-lab-reader:log-stream:*"]
+          Resource = ["arn:aws:logs:ap-northeast-2:123456789012:log-group:/aws/lambda/iam-study-reader:log-stream:*"]
         }
       ]
     }))
@@ -84,7 +84,7 @@ run "enabled_role_is_lambda_only_and_policy_is_prefix_scoped" {
 
   assert {
     condition = (
-      aws_cloudwatch_log_group.reader[0].name == "/aws/lambda/portfolio-lab-reader" &&
+      aws_cloudwatch_log_group.reader[0].name == "/aws/lambda/iam-study-reader" &&
       aws_cloudwatch_log_group.reader[0].retention_in_days == 14 &&
       aws_iam_role.reader[0].tags["Purpose"] == "AI-assisted-personal-lab"
     )

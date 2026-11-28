@@ -1,6 +1,13 @@
-# Lambda S3 Reader — AI を活用した個人 IAM ラボ
+# Terraform で学ぶ Lambda 実行ロールと S3 読み取り権限
 
-指定した S3 バケットの `reports/` 配下だけを読み取る Lambda 実行ロールを設計する Terraform ラボです。新しく作成した個人ポートフォリオ用のコードであり、実際の業務、顧客環境、運用実績を示すものではありません。AI の支援を受けて作成・レビューしています。リポジトリの既存の `envs/` と `modules/` を使用しない独立した構成です。
+指定した S3 バケットの `reports/` 配下だけを読み取る Lambda 実行ロールを設計し、必要な権限とリソースの境界を確認する学習用コードです。リポジトリの既存の `envs/` と `modules/` を使用しない独立した構成です。
+
+## 確認する問い
+
+- バケットの一覧取得とオブジェクトの読み取りで、なぜ ARN と条件を分けるのか。
+- `reports/` と `reports-private/` を別のパスとして扱うには、どこに境界を設けるのか。
+- Lambda の信頼ポリシーと実行時のアクセス権限は、それぞれ何を制限するのか。
+- ロググループの作成をインフラ側に分けると、実行ロールの権限はどう変わるのか。
 
 ## 設計範囲
 
@@ -54,8 +61,8 @@ AWS の認証情報を設定していないシェルで実行することを推�
 | 名前 | デフォルト値 | 用途 |
 |---|---|---|
 | `create_resources` | `false` | IAM とログのリソースを作成するかどうか |
-| `name_prefix` | `portfolio-lab` | ロールと関連リソース名のプレフィックス |
-| `bucket_name` | `portfolio-lab-example` | ポリシーが参照するサンプルバケット名 |
+| `name_prefix` | `iam-study` | ロールと関連リソース名のプレフィックス |
+| `bucket_name` | `iam-study-example` | ポリシーが参照するサンプルバケット名 |
 | `object_prefix` | `reports/` | 読み取りと一覧取得を許可するオブジェクトのパス |
 | `account_id` | `123456789012` | ログ ARN を組み立てる架空のアカウント ID |
 | `region` | `ap-northeast-2` | ログ ARN を組み立てる AWS の商用リージョン |
@@ -70,7 +77,7 @@ AWS の認証情報を設定していないシェルで実行することを推�
 
 SSE-KMS オブジェクト、クロスアカウントアクセス、VPC エンドポイントポリシー、既存のバケットポリシーは対象外です。実環境へ移す前には、所有権、データ分類、アクセス許可の境界、暗号化、ログ、状態管理、費用、別途の統合検証を検討する必要があります。このプロジェクトには、その環境用のデプロイ認証情報やデプロイ手順を追加しません。
 
-設計判断は [ADR](../../docs/adr/0001-offline-iam-lab.md)、継続的なポートフォリオ運用の方針は[運用ドキュメント](../../docs/portfolio-workflow.md)に記録します。
+設計判断は [ADR](../../docs/adr/0001-offline-iam-lab.md)、検証結果と次の疑問を残す手順は[学習の進め方](../../docs/learning-workflow.md)に記録します。
 
 ## 公式ドキュメント
 
@@ -78,3 +85,5 @@ S3 の権限分離は [AWS のプレフィックス別ポリシー例](https://d
 実行ロールは [Lambda の信頼関係](https://docs.aws.amazon.com/lambda/latest/dg/lambda-intro-execution-role.html)を基に設計しました。
 ロググループはインフラ側で事前に定義し、実行ロールには[ログストリームへの記録権限](https://docs.aws.amazon.com/lambda/latest/dg/monitoring-cloudwatchlogs.html)のみを与えます。
 検証方法と限界については、[Terraform のプロバイダーモックに関するドキュメント](https://developer.hashicorp.com/terraform/language/tests/mocking)を参照しました。
+
+この個人学習用のコードと文書は、AI の支援を受けて作成・レビューしています。

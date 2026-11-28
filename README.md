@@ -1,14 +1,16 @@
-# terraform-aws-iam-module
+# Terraform による AWS IAM の学習記録
 
-## AI を活用した個人ラボ
+## Lambda 実行ロールと S3 の読み取り権限
 
-新しく作成した [Lambda S3 Reader IAM ラボ](labs/lambda-s3-reader/README.md)は、
-AWS の認証情報を使わず、Terraform のモックテストで検証するポートフォリオ用プロジェクトです。
-リソースの作成はデフォルトで無効にしており、CI にクラウドへのデプロイ処理はありません。
-このラボは実務経験や運用実績を示すものではなく、以下の既存コードとは独立しています。
-既存の `envs/` と `modules/` は今回の検証対象に含めていません。
+[Lambda S3 Reader](labs/lambda-s3-reader/README.md)では、Terraform で
+IAM の信頼関係、S3 プレフィックスごとの権限、ログ出力の関係を確認します。
+AWS の認証情報を使わず、モックプロバイダーで構成を検証します。
+リソースの作成はデフォルトで無効にしており、CI にデプロイ処理はありません。
 
-[設計判断](docs/adr/0001-offline-iam-lab.md) · [ポートフォリオの運用方針](docs/portfolio-workflow.md)
+この学習用コードは AI の支援を受けて作成・レビューしています。
+既存の `envs/` と `modules/` とは独立しており、それらは今回の検証対象に含めていません。
+
+[設計判断](docs/adr/0001-offline-iam-lab.md) · [学習の進め方](docs/learning-workflow.md)
 
 ## 既存のサンプル
 

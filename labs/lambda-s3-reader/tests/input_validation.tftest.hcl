@@ -38,13 +38,13 @@ run "reject_prefix_without_directory_boundary" {
 
 run "reject_wildcard_bucket" {
   command = plan
-  variables { bucket_name = "portfolio-*" }
+  variables { bucket_name = "iam-study-*" }
   expect_failures = [var.bucket_name]
 }
 
 run "reject_reserved_bucket_suffix" {
   command = plan
-  variables { bucket_name = "portfolio--x-s3" }
+  variables { bucket_name = "iam-study--x-s3" }
   expect_failures = [var.bucket_name]
 }
 

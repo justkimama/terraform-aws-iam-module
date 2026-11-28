@@ -1,4 +1,4 @@
-# Clean-room AI-assisted portfolio lab. No code from the legacy modules is used.
+# IAM と S3 の権限を確かめる個人学習用コード。既存モジュールは使用しない。
 locals {
   function_name = "${var.name_prefix}-reader"
   bucket_arn    = "arn:aws:s3:::${var.bucket_name}"
