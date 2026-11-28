@@ -1,4 +1,4 @@
-# Terraform local files, credentials and plans must never enter the portfolio.
+# Keep local Terraform files, credentials, and plans out of version control.
 **/.terraform/*
 .terraform.lock.hcl
 !labs/lambda-s3-reader/.terraform.lock.hcl
